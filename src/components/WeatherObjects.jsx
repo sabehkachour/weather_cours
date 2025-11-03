@@ -1,5 +1,5 @@
 import { useState } from "react";
-import styles from "./styles/useState.module.css";
+import styles from "../styles/useState.module.css";
 
 export default function WeatherObjects() {
   const [weather, setWeather] = useState({
