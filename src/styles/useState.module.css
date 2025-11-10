@@ -1,117 +1,126 @@
 /* 🌤 Global layout */
 body {
   font-family: "Inter", sans-serif;
-  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  background: linear-gradient(145deg, #e0f7fa, #d1c4e9);
   margin: 0;
   padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  color: #333;
+  color: #2c3e50;
+  transition: background 0.5s ease;
 }
 
 /* 🌇 Main container */
 .container {
-  background: #ffffffd9;
-  padding: 30px 40px;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 35px 45px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
   text-align: center;
-  width: 360px;
-  transition: all 0.3s ease;
+  width: 380px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .container:hover {
-  transform: translateY(-5px);
+  transform: translateY(-7px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
 /* 🌈 Titles */
 .title {
-  font-size: 1.6rem;
-  color: #0066cc;
-  font-weight: 700;
-  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #5a4fcf;
+  font-weight: 800;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 /* 🧾 Form elements */
 .form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 25px;
 }
 
 .input,
 .select {
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
   font-size: 1rem;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
+  background-color: #f9f9f9;
 }
 
 .input:focus,
 .select:focus {
   outline: none;
-  border-color: #66a6ff;
-  box-shadow: 0 0 5px rgba(102, 166, 255, 0.5);
+  border-color: #5a4fcf;
+  box-shadow: 0 0 8px rgba(90, 79, 207, 0.35);
 }
 
 /* 🔁 Reset button */
 .resetBtn {
-  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  background: linear-gradient(135deg, #7ed6df, #6c5ce7);
   color: white;
   border: none;
-  border-radius: 8px;
-  padding: 10px;
+  border-radius: 12px;
+  padding: 12px;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1rem;
   transition: all 0.3s ease;
 }
 
 .resetBtn:hover {
-  background: linear-gradient(135deg, #43cea2, #185a9d);
-  transform: scale(1.03);
+  background: linear-gradient(135deg, #55efc4, #341f97);
+  transform: scale(1.05);
 }
 
 /* 🌤 Weather card */
 .card {
-  background: #f8f9fa;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  margin-top: 20px;
 }
 
 .card h3 {
-  color: #0077b6;
-  margin-bottom: 8px;
+  color: #341f97;
+  margin-bottom: 10px;
 }
 
 .card p {
   font-size: 1.1rem;
-  margin: 6px 0;
+  margin: 8px 0;
+  color: #555;
 }
 
-/* ☀️ For WeatherObjects buttons */
+/* ☀️ WeatherObjects buttons */
 .btnStyle {
-  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  background: linear-gradient(135deg, #81ecec, #74b9ff);
   border: none;
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 600;
   border-radius: 30px;
-  padding: 10px 18px;
-  margin: 8px;
+  padding: 12px 22px;
+  margin: 6px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
 }
 
 .btnStyle:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #55efc4, #6c5ce7);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 
 .btnStyle:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }

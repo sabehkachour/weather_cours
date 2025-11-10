@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import styles from "../styles/useState.module.css"; 
+import styles from "../styles/useState.module.css";
 
 export default function WeatherFormExample() {
   const [weather, setWeather] = useState({
@@ -10,6 +10,10 @@ export default function WeatherFormExample() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    if (name === "temperature") {
+      
+      if (value < -50 || value > 60) return;
+    }
     setWeather((prev) => ({
       ...prev,
       [name]: value,
@@ -24,6 +28,20 @@ export default function WeatherFormExample() {
     });
   };
   
+  const getCardStyle = () => {
+    switch (weather.condition) {
+      case "☀ Ensoleillé":
+        return { background: "#ffeaa7", color: "#2d3436" };
+      case "🌧 Pluvieux":
+        return { background: "#74b9ff", color: "#fff" };
+      case "☁ Nuageux":
+        return { background: "#dfe6e9", color: "#2d3436" };
+      case "⛈ Orageux":
+        return { background: "#fab1a0", color: "#2d3436" };
+      default:
+        return { background: "#ffffff", color: "#2d3436" };
+    }
+  };
 
   return (
     <div className={styles.container}>
@@ -69,11 +87,11 @@ export default function WeatherFormExample() {
         </button>
       </form>
 
-      <div className={styles.card}>
+      <div className={styles.card} style={getCardStyle()}>
         <h3>Ville : {weather.city}</h3>
         <p>Température : {weather.temperature}°C</p>
         <p>Condition : {weather.condition}</p>
       </div>
-    </div>
-  );
+    </div>
+  );
 }

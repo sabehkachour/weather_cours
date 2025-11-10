@@ -1,5 +1,4 @@
 import { useState } from "react";
-import styles from "../styles/useState.module.css";
 
 export default function WeatherObjects() {
   const [weather, setWeather] = useState({
@@ -9,25 +8,24 @@ export default function WeatherObjects() {
   });
 
   const updateTemperature = () => {
-    setWeather((prevWeather) => ({
-      ...prevWeather,
-      temperature: prevWeather.temperature + 1,
+    setWeather((prev) => ({
+      ...prev,
+      temperature: Number(prev.temperature) + 1, // conversion en nombre
     }));
   };
 
   const changeCity = () => {
-    setWeather((prevWeather) => ({
-      ...prevWeather,
-      city: prevWeather.city === "Tunis" ? "Sfax" : "Tunis",
+    setWeather((prev) => ({
+      ...prev,
+      city: prev.city === "Tunis" ? "Sfax" : "Tunis",
     }));
   };
 
   const toggleCondition = () => {
-    setWeather((prevWeather) => ({
-      ...prevWeather,
+    setWeather((prev) => ({
+      ...prev,
       condition:
-        prevWeather.condition === "🌞Ensoleillé" ? "❄️Nuageux" : "🌧️Raining",
-       
+        prev.condition === "🌞Ensoleillé" ? "❄️Nuageux" : "🌞Ensoleillé",
     }));
   };
 
@@ -37,15 +35,10 @@ export default function WeatherObjects() {
       <p>Ville: {weather.city}</p>
       <p>Température: {weather.temperature}°C</p>
       <p>Condition: {weather.condition}</p>
-      <button className={styles.btnStyle} onClick={updateTemperature}>
-       🌡️Augmenter la température
-      </button>
-      <button className={styles.btnStyle} onClick={changeCity}>
-        🏙️Changer la ville
-      </button>
-      <button className={styles.btnStyle} onClick={toggleCondition}>
-       😊 Changer la condition
-      </button>
+
+      <button onClick={updateTemperature}>🌡️ Augmenter la température</button>
+      <button onClick={changeCity}>🏙️ Changer la ville</button>
+      <button onClick={toggleCondition}>😊 Changer la condition</button>
     </div>
   );
 }
